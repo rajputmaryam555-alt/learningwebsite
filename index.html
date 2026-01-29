@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Classy Learning | Advanced LMS</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h2>Classy Learning</h2>
+    <nav>
+        <a onclick="go('home')">Home</a>
+        <a onclick="go('courses')">Courses</a>
+        <a onclick="go('dashboard')">Dashboard</a>
+        <a onclick="go('about')">About</a>
+        <a onclick="go('login')">Login</a>
+    </nav>
+</header>
+
+<!-- HOME -->
+<section id="home" class="active">
+    <div class="hero">
+        <h1>Learn Today, Lead Tomorrow</h1>
+        <p>Professional courses • Expert instructors • Real skills</p>
+        <button class="btn" onclick="go('courses')">Explore Courses</button>
+    </div>
+
+    <div class="features">
+        <div class="feature">
+            <img src="https://cdn-icons-png.flaticon.com/512/3135/3135755.png" alt="">
+            <h4>Expert Teachers</h4>
+            <p>Industry professionals</p>
+        </div>
+        <div class="feature">
+            <img src="https://cdn-icons-png.flaticon.com/512/2942/2942789.png" alt="">
+            <h4>Structured Learning</h4>
+            <p>Step by step modules</p>
+        </div>
+        <div class="feature">
+            <img src="https://cdn-icons-png.flaticon.com/512/1995/1995574.png" alt="">
+            <h4>Certification</h4>
+            <p>Career boosting certificates</p>
+        </div>
+        <div class="feature">
+            <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="">
+            <h4>Student Dashboard</h4>
+            <p>Track your progress</p>
+        </div>
+    </div>
+</section>
+
+<!-- COURSES -->
+<section id="courses">
+    <h2>Our Popular Courses</h2>
+    <input class="search" id="search" placeholder="Search course name..." onkeyup="filterCourses()">
+    <div class="grid" id="courseGrid"></div>
+</section>
+
+<!-- DETAILS -->
+<section id="details">
+    <span class="back" onclick="go('courses')">← Back</span>
+    <div class="box">
+        <h2 id="cTitle"></h2>
+        <p id="cDesc"></p>
+        <p><b>Instructor:</b> <span id="cTeacher"></span></p>
+        <ul id="cList"></ul>
+        <button class="btn" onclick="enroll()">Enroll Now</button>
+    </div>
+</section>
+
+<!-- NOTES -->
+<section id="notes">
+    <span class="back" onclick="go('dashboard')">← Back</span>
+    <div class="box">
+        <h2 id="nTitle"></h2>
+        <div id="modules"></div>
+    </div>
+</section>
+
+<!-- DASHBOARD -->
+<section id="dashboard">
+    <div class="dashboard">
+        <div class="sidebar">
+            <h3>Student Panel</h3>
+            <p onclick="go('dashboard')">📊 Overview</p>
+            <p onclick="go('notes')">📘 My Course</p>
+            <p onclick="go('courses')">📚 Browse Courses</p>
+            <p onclick="go('login')">🚪 Logout</p>
+            <hr style="margin:15px 0;border-color:#2563eb">
+            <h3>Quick Links</h3>
+            <p onclick="go('courses')">All Courses</p>
+            <p onclick="go('notes')">Current Modules</p>
+            <p onclick="go('about')">About LMS</p>
+        </div>
+
+        <div class="main">
+            <h2>Welcome Student</h2>
+            <div class="stats">
+                <div class="stat">
+                    <h4>Enrolled Course</h4>
+                    <p id="dCourse">None</p>
+                </div>
+                <div class="stat">
+                    <h4>Total Modules</h4>
+                    <p id="totalModules">0</p>
+                </div>
+                <div class="stat">
+                    <h4>Completed Modules</h4>
+                    <p id="completedModules">0</p>
+                </div>
+                <div class="stat">
+                    <h4>Next Module</h4>
+                    <p id="nextModule">-</p>
+                </div>
+                <div class="stat">
+                    <h4>Progress</h4>
+                    <div class="progress"><div id="prog"></div></div>
+                </div>
+                <div class="stat">
+                    <h4>Status</h4>
+                    <p>Active</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+    <span class="back" onclick="go('home')">← Back</span>
+    <div class="box">
+        <h2>About Classy Learning</h2>
+        <p>
+            Classy Learning is a modern Learning Management System designed to help students build real-world skills through structured courses, interactive modules, and a professional dashboard experience.
+        </p>
+    </div>
+</section>
+
+<!-- LOGIN -->
+<section id="login">
+    <span class="back" onclick="go('home')">← Back</span>
+    <div class="box" style="max-width:420px">
+        <h2>Student Login</h2>
+        <input placeholder="Email" style="width:100%;padding:12px;margin-top:15px">
+        <input type="password" placeholder="Password" style="width:100%;padding:12px;margin-top:12px">
+        <button class="btn" style="width:100%;margin-top:20px" onclick="go('dashboard')">Login</button>
+    </div>
+</section>
+
+<footer>© 2026 Classy Learning LMS</footer>
+
+<!-- JS -->
+<script src="script.js"></script>
+</body>
+</html>
